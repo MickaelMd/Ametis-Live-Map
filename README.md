@@ -20,15 +20,15 @@
 
 ## ✨ Fonctionnalités
 
-- 🗺️ **Carte interactive** (Leaflet + OpenStreetMap) avec la position des bus, actualisée en continu
-- 🎯 **Filtres par ligne** : puces cliquables avec compteur de bus par ligne (multi-sélection)
-- 🔍 **Recherche de bus** par numéro ou ligne, centrage map via `Entrée`
-- 🚏 **Prochains passages par arrêt** : cliquez sur un arrêt pour voir les bus attendus (heure estimée, retard, véhicule, distance)
-- ⏱️ **Horloge** en temps réel et indicateur de fraîcheur des données
-- 🔄 **Rafraîchissement manuel** (bouton ou `Espace`) ou **automatique** (toutes les 30 s)
-- 📍 **Géolocalisation** pour se situer sur la carte
-- 📱 **Interface responsive** : thème sombre, panneau rétractable sur mobile, bouton de rafraîchissement flottant
-- 🛡️ **Sécurité** : CSP stricte, en-têtes protecteurs, exposition minimale des fichiers serveur
+-  **Carte interactive** (Leaflet + OpenStreetMap) avec la position des bus, actualisée en continu
+-  **Filtres par ligne** : puces cliquables avec compteur de bus par ligne (multi-sélection)
+-  **Recherche de bus** par numéro ou ligne, centrage map via `Entrée`
+-  **Prochains passages par arrêt** : cliquez sur un arrêt pour voir les bus attendus (heure estimée, retard, véhicule, distance)
+-  **Horloge** en temps réel et indicateur de fraîcheur des données
+-  **Rafraîchissement manuel** (bouton ou `Espace`) ou **automatique** (toutes les 30 s)
+-  **Géolocalisation** pour se situer sur la carte
+-  **Interface responsive** : thème sombre, panneau rétractable sur mobile, bouton de rafraîchissement flottant
+-  **Sécurité** : CSP stricte, en-têtes protecteurs, exposition minimale des fichiers serveur
 
 ## 🛠️ Technologies
 
