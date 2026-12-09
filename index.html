@@ -3,14 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Carte interactive des bus en temps réel."
-    />
-    <meta
-      name="keywords"
-      content="bus, transport, carte, temps réel, mobilité"
-    />
+    <meta name="description" content="Carte interactive des bus Ametis en temps réel à Amiens." />
+    <meta name="keywords" content="bus, transport, carte, temps réel, mobilité, Amiens, Ametis" />
     <meta name="author" content="github.com/MickaelMd" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -23,47 +17,98 @@
     connect-src 'self' https://unpkg.com;"
     />
 
-    <meta property="og:title" content="Carte des Bus" />
-    <meta
-      property="og:description"
-      content="Carte interactive des bus en temps réel."
-    />
+    <meta property="og:title" content="Amétis Live — Carte des bus" />
+    <meta property="og:description" content="Carte interactive des bus en temps réel à Amiens." />
     <meta property="og:image" content="assets/img/bus_icon.png" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Carte des Bus" />
-    <meta
-      name="twitter:description"
-      content="Carte interactive des bus en temps réel."
-    />
+    <meta name="twitter:title" content="Amétis Live — Carte des bus" />
+    <meta name="twitter:description" content="Carte interactive des bus en temps réel à Amiens." />
     <meta name="twitter:image" content="assets/img/bus_icon.png" />
 
-    <title>Carte des Bus</title>
+    <title>Amétis Live — Carte des bus</title>
     <link rel="icon" href="assets/img/bus_icon.png" type="image/png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="assets/css/style.css" />
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script type="module" src="app.js" defer></script>
   </head>
   <body>
     <div id="map"></div>
-    <div id="btn_section">
-      <button id="refresh_btn">Mettre à jour la carte</button>
-      <button id="stopbus_btn">
-        <img src="assets/img/logo_arret.png" alt="Arrêt de bus" />
-      </button>
-    </div>
 
-    <div id="error">
-      <p id="error_msg"></p>
-    </div>
+    <header id="topbar">
+      <button id="panel_toggle" title="Afficher/masquer le panneau" aria-label="Afficher ou masquer le panneau">☰</button>
+      <div class="brand">
+        <img src="assets/img/bus_icon.png" alt="" />
+        <div class="brand-text">
+          <h1>Amétis <span>Live</span></h1>
+          <p>Bus en temps réel — Amiens</p>
+        </div>
+      </div>
+      <div id="clock_box">
+        <div id="clock">--:--:--</div>
+        <div id="clock_date">—</div>
+      </div>
+    </header>
+
+    <aside id="panel" aria-label="Panneau de contrôle">
+      <section class="panel-section">
+        <div class="btn-row">
+          <button id="refresh_btn" class="btn primary" title="Raccourci : Espace">⟳ Mettre à jour</button>
+          <label class="switch" title="Rafraîchissement automatique toutes les 30 s">
+            <input type="checkbox" id="auto_refresh" />
+            <span class="slider"></span>
+            <span class="switch-label">Auto</span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="stopbus_btn" class="btn" title="Afficher/masquer les arrêts">🚏 Arrêts</button>
+          <button id="locate_btn" class="btn" title="Centrer sur ma position">📍 Ma position</button>
+        </div>
+        <div id="stats" class="stats">
+          <span id="stat_buses">— bus</span>
+          <span id="stat_update">MAJ : jamais</span>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <input
+          id="search_input"
+          type="search"
+          placeholder="Rechercher un bus (n° ou ligne)…"
+          autocomplete="off"
+        />
+        <p class="hint">Entrée : centrer sur le premier résultat</p>
+      </section>
+
+      <section class="panel-section">
+        <h2>Lignes</h2>
+        <div id="route_chips" class="chips"></div>
+      </section>
+
+      <section class="panel-section" id="stop_panel" hidden>
+        <h2 id="stop_panel_title">Arrêt</h2>
+        <p class="hint">Cliquez sur un autre arrêt pour changer.</p>
+        <ul id="stop_arrivals" class="arrivals"></ul>
+      </section>
+
+      <footer class="panel-footer">
+        Source :
+        <a href="https://transport.data.gouv.fr/datasets/ametis" target="_blank" rel="noopener">data.gouv.fr</a>
+        · <kbd>Espace</kbd> pour actualiser
+      </footer>
+    </aside>
+
+    <button id="fab_refresh" class="fab" title="Mettre à jour" aria-label="Mettre à jour les données">⟳</button>
+
+    <div id="toast_wrap" aria-live="polite"></div>
   </body>
 </html>

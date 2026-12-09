@@ -1,1 +1,25 @@
-/node_modules
+# Dépendances
+node_modules/
+
+# Variables d'environnement (chaque utilisateur crée le sien — voir .env.example)
+.env
+
+# Données runtime régénérées par le serveur (ne pas committer)
+assets/json/scrapedData.json
+assets/json/scrapedDelays.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Instructions pour agents IA (usage local, ne pas committer)
+AGENTS.md
