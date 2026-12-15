@@ -205,8 +205,22 @@ window.addEventListener("load", async () => {
   });
 
   // Panneau mobile
-  document.getElementById("panel_toggle").addEventListener("click", () => {
-    document.getElementById("panel").classList.toggle("open");
+  const panel = document.getElementById("panel");
+  const panelToggle = document.getElementById("panel_toggle");
+  const panelClose = document.getElementById("panel_close");
+
+  function setPanelOpen(open) {
+    panel.classList.toggle("open", open);
+    panelToggle.classList.toggle("is-open", open);
+    panelToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  panelToggle.addEventListener("click", () => {
+    setPanelOpen(!panel.classList.contains("open"));
+  });
+
+  panelClose.addEventListener("click", () => {
+    setPanelOpen(false);
   });
 
   // Popup bus : contenu « âge de la position » vivant

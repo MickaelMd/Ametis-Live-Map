@@ -45,7 +45,13 @@
     <div id="map"></div>
 
     <header id="topbar">
-      <button id="panel_toggle" title="Afficher/masquer le panneau" aria-label="Afficher ou masquer le panneau">☰</button>
+      <button id="panel_toggle" class="hamburger" title="Afficher/masquer le panneau" aria-label="Afficher ou masquer le panneau" aria-expanded="false" aria-controls="panel">
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
       <div class="brand">
         <img src="assets/img/bus_icon.png" alt="" />
         <div class="brand-text">
@@ -60,6 +66,11 @@
     </header>
 
     <aside id="panel" aria-label="Panneau de contrôle">
+      <button id="panel_close" class="panel-handle" aria-label="Fermer le panneau" title="Fermer le panneau">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
       <section class="panel-section">
         <div class="btn-row">
           <button id="refresh_btn" class="btn primary" title="Raccourci : Espace">⟳ Mettre à jour</button>
